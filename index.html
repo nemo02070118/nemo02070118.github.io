@@ -62,6 +62,12 @@ header.top{border-bottom:1.5px solid var(--line); }
 .progressbar .track{flex:1; height:2px; background:var(--line-soft); position:relative}
 .progressbar .fill{position:absolute; left:0; top:0; bottom:0; background:var(--purple); width:0%}
 
+/* provenance card under a figure (same card family as the map's source cards) */
+figure details.src{margin-top:10px}
+/* map tag <-> source card mutual highlight */
+.maptag.linked{color:var(--purple);border-color:var(--purple)}
+details.src.linked{border-color:var(--purple)}
+details.src.linked summary{color:var(--purple)}
 /* ---------- plates ---------- */
 main{max-width:1180px; margin:0 auto; padding:0 20px 40px}
 section.plate{border-top:2px solid var(--line); padding:44px 0 54px; margin-top:44px}
@@ -272,6 +278,7 @@ footer{border-top:2px solid var(--line); margin-top:20px}
         </svg>
       </div>
       <figcaption class="figcap"><span>FIG. I — SHELL, CROSS-SECTION</span><span data-zh="螺旋比 ×3.02 为实测；每腔 ×1.097">spiral ratio ×3.02, measured · each chamber ×1.097</span></figcaption>
+    <details class="src"><summary>SOURCE &amp; METHOD<span class="y">FIG. I</span></summary><div class="body"><p class="mono" style="margin-bottom:6px">SOURCE — Geometry measured from the shell itself, not copied from a picture of one.</p><p>Each full turn multiplies the radius by 3.02; each chamber by 1.097. The same measured geometry draws the house mark.</p><p class="bound">A drawing of the rule, not of a market: it carries no price data.</p></div></details>
     </figure>
   </div>
 </section>
@@ -303,8 +310,8 @@ footer{border-top:2px solid var(--line); margin-top:20px}
   <div class="plate-head rv"><span class="plate-no">TABULA III · NOTES</span><h2 data-zh="图纸上的规矩。">The rules, printed on the drawing.</h2></div>
   <div class="notes-grid">
     <ol class="rules rv" style="--d:.1s">
-      <li data-zh="×3.02 是量出来的，不是画出来的。图上的每个数，都要有出处。">×3.02 is measured, not drawn. Every number on a plate carries its source.</li>
-      <li data-zh="天花板不许拍脑袋：从信息的极限、数学的极限、物理的极限三处往下推。">A ceiling is never guessed: it is derived downward from the information limit, the mathematical limit, and the physical limit.</li>
+      <li data-zh="<span class='hl' data-part='fullturn'>×3.02</span> 是量出来的，不是画出来的。图上的每个数，都要有出处。"><span class="hl" data-part="fullturn">×3.02</span> is measured, not drawn. Every number on a plate carries its source.</li>
+      <li data-zh="天花板不许拍脑袋：从<button class='term' data-term='information limit'>信息的极限</button>、<button class='term' data-term='mathematical limit'>数学的极限</button>、<button class='term' data-term='physical limit'>物理的极限</button>三处往下推。">A ceiling is never guessed: it is derived downward from the <button class="term" data-term="information limit">information limit</button>, the <button class="term" data-term="mathematical limit">mathematical limit</button>, and the <button class="term" data-term="physical limit">physical limit</button>.</li>
       <li data-zh="量不到的地方留白。留白不许补画——补上的那一笔，就是编的。">What cannot be measured stays blank. A blank is never filled in — the filled-in stroke is the invented one.</li>
       <li data-zh="每个读数带时间戳。过期的读数不是读数，是回忆。">Every reading carries a timestamp. An expired reading is not a reading; it is a memory.</li>
       <li data-zh="几路信息打架时，取最谨慎的那个答案，先活下去再说。">When the channels disagree, the most careful answer wins. Stay in the game first.</li>
@@ -314,17 +321,17 @@ footer{border-top:2px solid var(--line); margin-top:20px}
       <li data-zh="策略入册要签出处和年份。上场是另一回事——先知道它在哪种天气里活、哪种天气里死。">A strategy enters the arsenal signed with source and year. Being fielded is a separate decision — first, know in what weather it lives and in what weather it dies.</li>
     </ol>
     <figure class="rv" style="--d:.25s">
-      <div class="figbox">
+      <div class="figbox" id="growthfig">
         <svg viewBox="0 0 300 300" role="img" aria-label="Growth curve of the shell">
           <g stroke="rgba(58,44,28,.4)"><path d="M30 270 H285"/><path d="M30 270 V20"/></g>
-          <path class="lead" pathLength="1" d="M34 262 C110 258 150 240 185 205 C225 165 245 120 268 34" fill="none" stroke="#2c2115" stroke-width="2"/>
-          <circle cx="185" cy="205" r="4" fill="#5a2be0"/><circle cx="268" cy="34" r="4" fill="#5a2be0"/>
-          <text x="120" y="228" font-family="IBM Plex Mono" font-size="11" fill="#4a3a26">×1.097 / chamber</text>
-          <text x="196" y="30" font-family="IBM Plex Mono" font-size="11" fill="#4a3a26">R ×3.02</text>
+          <g data-part="growth"><path class="lead" pathLength="1" d="M34 262 C110 258 150 240 185 205 C225 165 245 120 268 34" fill="none" stroke="#2c2115" stroke-width="2"/></g>
+          <g data-part="chamber"><circle cx="185" cy="205" r="4" fill="#5a2be0"/><text x="120" y="228" font-family="IBM Plex Mono" font-size="11" fill="#4a3a26">×1.097 / chamber</text></g>
+          <g data-part="fullturn"><circle cx="268" cy="34" r="4" fill="#5a2be0"/><text x="196" y="30" font-family="IBM Plex Mono" font-size="11" fill="#4a3a26">R ×3.02</text></g>
         </svg>
       </div>
-      <figcaption class="figcap"><span>FIG. II — GROWTH CURVE</span><span data-zh="每长一腔，大一成不到">each new chamber, a little under +10%</span></figcaption>
-      <p class="margin-note" style="margin-top:14px" data-zh="壳的长法就是账的长法：一腔一腔来，每腔都比上一腔大一点点，从不跳级。">The shell grows the way the book grows: chamber by chamber, each a little larger than the last, never skipping.</p>
+      <figcaption class="figcap"><span>FIG. II — GROWTH CURVE</span><span data-zh="每长一腔，<span class='hl' data-part='chamber'>大一成不到</span>">each new chamber, <span class="hl" data-part="chamber">a little under +10%</span></span></figcaption>
+    <details class="src"><summary>SOURCE &amp; METHOD<span class="y">FIG. II</span></summary><div class="body"><p class="mono" style="margin-bottom:6px">SOURCE — The same two measured ratios as Fig. I, drawn as growth.</p><p>No new numbers enter here: the curve is ×1.097 per chamber and ×3.02 per full turn, plotted chamber by chamber.</p><p class="bound">A drawing of the rule, not of a market: it carries no price data.</p></div></details>
+      <p class="margin-note" style="margin-top:14px" data-zh="壳的长法就是账的长法：<span class='hl' data-part='growth'>一腔一腔来</span>，<span class='hl' data-part='chamber'>每腔都比上一腔大一点点</span>，从不跳级。">The shell grows the way the book grows: <span class="hl" data-part="growth">chamber by chamber</span>, <span class="hl" data-part="chamber">each a little larger than the last</span>, never skipping.</p>
     </figure>
   </div>
 </section>
@@ -513,6 +520,7 @@ footer{border-top:2px solid var(--line); margin-top:20px}
   <details class="faq rv"><summary data-zh="它会不会让我亏钱？">Can it lose my money?</summary><div class="a">
     <p data-zh="结论：市场里没有不亏的机器，这台也不例外，它不承诺收益。">No machine in a market is loss-proof, and this one is no exception. It does not promise returns.</p>
     <p data-zh="它能做的是另一件事：每一笔动手之前，限额先按你这个人的真实生活算清——学费、房租、退路都在里面。边界量清了，手才知道能开多大。">What it does instead: before any move, the limit is computed from your real life — tuition, rent, and the way out are inside it. Once the boundary is measured, the hand knows how far it may open.</p>
+    <p data-zh="说个具体的：要三个月后用的钱——比如三月那笔学费——根本不进场；进场的钱先过限额这一关。所以最坏的一周，坏也坏在量好的边界里面，不会坏到下学期的房租上。">In concrete terms: money with a date on it — next March’s tuition, due in three months — never enters at all, and money that does enter passes the limit first. So the worst week stays a bad week inside a measured boundary; it never reaches next semester’s rent.</p>
     <p data-zh="边界是用来放开手的，不是用来缩手的。">A boundary exists to free the hand, not to shrink it.</p>
   </div></details>
   <details class="faq rv"><summary data-zh="我留了邮箱之后，会发生什么？">What happens after I leave my email?</summary><div class="a">
@@ -520,10 +528,14 @@ footer{border-top:2px solid var(--line); margin-top:20px}
     <p data-zh="不卖名单，不群发广告，不催你买任何东西。现在还在意向阶段——留邮箱只是说一声：这件事做出来的时候，叫我。">No list-selling, no ad blasts, no pressure to buy anything. This is still the intent stage — leaving an email only says: when this exists, call me.</p>
   </div></details>
 
+  <details class="faq rv"><summary data-zh="现在就能用吗？">Can I use it today?</summary><div class="a">
+    <p data-zh="结论：还不能。这一版现在收的是意向——留邮箱，就是说一声：做出来的时候叫我。">Not yet. What this sheet collects today is intent — leaving an email says only: when this exists, call me.</p>
+    <p data-zh="做出来之后，按登记先后逐个联系，不群发、不插队。">When it opens, registrations are answered one by one, in order — no blasts, no queue-jumping.</p>
+  </div></details>
   <p class="faq-group rv">FOR RESEARCHERS · 研究者</p>
   <details class="faq rv"><summary data-zh="天花板是怎么推的？">How is the ceiling derived?</summary><div class="a">
     <p data-zh="结论：从三处往下推——信息的极限、数学的极限、物理的极限，取最紧的那一处。">Downward from three places — the information limit, the mathematical limit, and the physical limit — and the tightest of the three binds.</p>
-    <p data-zh="每一版结论都带误差预算一起报：误差多宽，话就只能说多满。最弱的那一格单独成行，不许被平均数盖住。">Every conclusion is reported together with its error budget: the wider the error, the less the claim may say. The weakest cell gets its own line and is never hidden inside an average.</p>
+    <p data-zh="每一版结论都带<button class='term' data-term='error budget'>误差预算</button>一起报：误差多宽，话就只能说多满。最弱的那一格单独成行，不许被平均数盖住。比如一个读数指向宽 10 的区间，误差却是 ±8——这间屋子只能认误差之后还站得住的那 2，而且就写在同一行。">Every conclusion is reported together with its <button class="term" data-term="error budget">error budget</button>: the wider the error, the less the claim may say. The weakest cell gets its own line and is never hidden inside an average. Say a reading points to a range 10 wide, but its error is ±8 — the house may only claim the 2 that survive the error, and it says so on the same line.</p>
   </div></details>
   <details class="faq rv"><summary data-zh="失败库能看吗？">Can I see the failure library?</summary><div class="a">
     <p data-zh="结论：能。失败库是这间屋子最先对外打开的部分之一——第七版那三页就是样张。">Yes. The failure library is among the first parts of this house to open — the three pages on Plate VII are specimens.</p>
@@ -537,7 +549,7 @@ footer{border-top:2px solid var(--line); margin-top:20px}
   <p class="faq-group rv">FOR INVESTORS · 投资人</p>
   <details class="faq rv"><summary data-zh="为什么做个人级，不做机构级？">Why personal-scale, not institutional?</summary><div class="a">
     <p data-zh="结论：因为限额按人算这件事，机构做不了——机构的限额是按账户和合规算的。">Because a limit computed per person is something an institution cannot do — institutional limits are computed per account and per compliance rule.</p>
-    <p data-zh="一个人的学费、房租、退路各不相同。把这些算进限额里，是这台机器从第一天就为个人造的原因。">One person’s tuition, rent, and way out differ from the next person’s. Computing those into the limit is why this machine was built for a person from day one.</p>
+    <p data-zh="一个人的学费、房租、退路各不相同。把这些算进限额里，是这台机器从第一天就为个人造的原因。机构看见的是一个账户余额；这台机器看见的是：其中六万块已经有主了——三月的学费——它进不了场。">One person’s tuition, rent, and way out differ from the next person’s. Computing those into the limit is why this machine was built for a person from day one. An institution sees an account balance; this machine sees that ¥60,000 of it is already spoken for — March’s tuition — and keeps it out of the room.</p>
   </div></details>
   <details class="faq rv"><summary data-zh="意向名单之后是什么？">What comes after the intent list?</summary><div class="a">
     <p data-zh="结论：逐封回复，先聊你最想算清的那个关于钱的问题，不群发、不路演。">Replies, one by one. First, a conversation about the one money question you most want measured — no blasts, no roadshow.</p>
@@ -647,21 +659,21 @@ window.addEventListener('scroll',function(){
 },{passive:true});
 
 /* ---------- figure <-> text highlighting ---------- */
-var fig=$('#shellfig');
-function light(part,on){
+function light(fig,part,on){
   if(!fig)return;
+  var plate=fig.closest('section')||document;
   fig.classList.toggle('dim',on);
   $$('[data-part]',fig).forEach(function(g){g.classList.toggle('lit', on && g.getAttribute('data-part')===part)});
-  $$('.hl').forEach(function(h){h.classList.toggle('lit', on && h.getAttribute('data-part')===part)});
+  $$('.hl',plate).forEach(function(h){h.classList.toggle('lit', on && h.getAttribute('data-part')===part)});
 }
-var locked=null;
-document.addEventListener('mouseover',function(e){ var h=e.target.closest? e.target.closest('.hl'):null; if(h) light(h.getAttribute('data-part'),true); });
-document.addEventListener('mouseout',function(e){ var h=e.target.closest? e.target.closest('.hl'):null; if(h){ if(locked) light(locked,true); else light(h.getAttribute('data-part'),false); } });
-document.addEventListener('click',function(e){ var h=e.target.closest? e.target.closest('.hl'):null; if(!h)return; var part=h.getAttribute('data-part'); locked = locked===part? null: part; if(locked) light(locked,true); else light(part,false); });
-if(fig){ $$('[data-part]',fig).forEach(function(g){
-  g.addEventListener('mouseenter',function(){light(g.getAttribute('data-part'),true)});
-  g.addEventListener('mouseleave',function(){if(!locked)light(g.getAttribute('data-part'),false)});
-});}
+function plateFig(el){ var s=el.closest? el.closest('section'):null; return s? s.querySelector('.figbox'):null; }
+document.addEventListener('mouseover',function(e){ var h=e.target.closest? e.target.closest('.hl'):null; if(h) light(plateFig(h),h.getAttribute('data-part'),true); });
+document.addEventListener('mouseout',function(e){ var h=e.target.closest? e.target.closest('.hl'):null; if(h){ var f=plateFig(h); if(f&&f._locked) light(f,f._locked,true); else light(f,h.getAttribute('data-part'),false); } });
+document.addEventListener('click',function(e){ var h=e.target.closest? e.target.closest('.hl'):null; if(!h)return; var f=plateFig(h); if(!f)return; var part=h.getAttribute('data-part'); f._locked = f._locked===part? null: part; if(f._locked) light(f,f._locked,true); else light(f,part,false); });
+$$('.figbox').forEach(function(f){ $$('[data-part]',f).forEach(function(g){
+  g.addEventListener('mouseenter',function(){light(f,g.getAttribute('data-part'),true)});
+  g.addEventListener('mouseleave',function(){if(!f._locked)light(f,g.getAttribute('data-part'),false)});
+});});
 
 /* ---------- glossary: 22 terms ---------- */
 var GLOSS={
@@ -689,18 +701,17 @@ var GLOSS={
 "cross-validation":["Cross-validation","交叉验证 — independent channels must agree before a judgement is allowed to stand.","独立的几路信息互相对上，判断才许成立。"]
 };
 var openNote=null;
-$$('.term').forEach(function(b){
-  b.addEventListener('click',function(){
-    var key=b.getAttribute('data-term'); var g=GLOSS[key]; if(!g)return;
-    if(openNote){openNote.remove(); openNote=null;}
-    var host=b.closest('p')||b.parentNode;
-    var note=document.createElement('div'); note.className='term-note';
-    note.innerHTML='<span class="tt"></span><span class="tx"></span>';
-    note.querySelector('.tt').textContent=g[0].toUpperCase();
-    note.querySelector('.tx').textContent= lang==='zh'? g[2]: g[1];
-    host.parentNode.insertBefore(note, host.nextSibling);
-    openNote=note;
-  });
+document.addEventListener('click',function(e){
+  var b=e.target.closest? e.target.closest('.term'):null; if(!b)return;
+  var key=b.getAttribute('data-term'); var g=GLOSS[key]; if(!g)return;
+  if(openNote){openNote.remove(); openNote=null;}
+  var host=b.closest('p')||b.parentNode;
+  var note=document.createElement('div'); note.className='term-note';
+  note.innerHTML='<span class="tt"></span><span class="tx"></span>';
+  note.querySelector('.tt').textContent=g[0].toUpperCase();
+  note.querySelector('.tx').textContent= lang==='zh'? g[2]: g[1];
+  host.parentNode.insertBefore(note, host.nextSibling);
+  openNote=note;
 });
 
 /* ---------- map tags open their source cards ---------- */
@@ -709,6 +720,15 @@ $$('.maptag').forEach(function(t){
     var d=document.getElementById(t.getAttribute('data-src')); if(!d)return;
     d.open=true; d.scrollIntoView({behavior:reduced?'auto':'smooth', block:'center'});
   });
+});
+$$('.maptag').forEach(function(t){
+  var d=document.getElementById(t.getAttribute('data-src')); if(!d)return;
+  function on(){ t.classList.add('linked'); d.classList.add('linked'); }
+  function off(){ t.classList.remove('linked'); d.classList.remove('linked'); }
+  t.addEventListener('mouseenter',on); t.addEventListener('mouseleave',off);
+  t.addEventListener('focus',on); t.addEventListener('blur',off);
+  var s=d.querySelector('summary');
+  if(s){ s.addEventListener('mouseenter',on); s.addEventListener('mouseleave',off); }
 });
 
 /* ---------- FAQ expand all ---------- */
